@@ -43,6 +43,11 @@ h2{margin-top:32px}
 details{margin-top:8px}
 details summary{cursor:pointer;color:var(--accent);font-size:14px}
 .score-summary{font-size:14px;padding:6px 12px;border-radius:8px;background:rgba(107,79,216,.08);display:inline-block;margin:4px 0}
+.export-bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center}
+.btn-export{padding:8px 18px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent);cursor:pointer;font-size:14px;font-weight:600;transition:all .15s}
+.btn-export:hover{background:var(--accent);color:#fff}
+.btn-export:disabled{opacity:.5;cursor:not-allowed}
+.export-hint{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -57,6 +62,10 @@ details summary{cursor:pointer;color:var(--accent);font-size:14px}
 <div class="stat"><b id="stat-score">0/0</b>累计答对</div>
 </div>
 <input type="search" id="q" placeholder="搜索知识点关键词…">
+<div class="export-bar">
+<button class="btn-export" id="btn-export" onclick="exportQuizState()">导出答题记录</button>
+<span class="export-hint" id="export-hint">完成答题后点击导出，将 JSON 文件交给同步脚本</span>
+</div>
 <div class="day-nav" id="day-nav"></div>
 <div id="app"></div>
 <footer>
@@ -120,6 +129,48 @@ function updateStats() {
   document.getElementById('stat-points').textContent = pts;
   document.getElementById('stat-quiz').textContent = qz;
   document.getElementById('stat-score').textContent = `${totalCorrect}/${totalAnswered}`;
+  // update export hint
+  const hint = document.getElementById('export-hint');
+  if (totalAnswered > 0) {
+    hint.textContent = `已答 ${totalAnswered} 题，答对 ${totalCorrect} 题 — 点击导出`;
+  }
+}
+
+function exportQuizState() {
+  const state = loadState();
+  const exportData = {
+    exported_at: new Date().toISOString(),
+    total_days: DATA.days.length,
+    days: DATA.days.map(d => ({
+      day: d.day,
+      date: d.date,
+      theme: d.theme,
+      score: { ...d.score },
+      answers: d.quiz.map((q, qi) => ({
+        point_id: q.point_id,
+        question_index: qi,
+        user_answer: q.user_answer,
+        correct_answer: q.answer,
+        is_correct: q.correct
+      })),
+      points: d.points.map(p => ({
+        id: p.id,
+        title: p.title,
+        mastery: p.mastery,
+        concept_tags: p.concept_tags
+      }))
+    }))
+  };
+  const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const today = new Date().toISOString().slice(0, 10);
+  a.download = `quiz-state-${today}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 function renderDayNav() {
