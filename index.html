@@ -8,37 +8,26 @@
 :root{--primary:#667eea;--primary-dark:#5a6fd6;--accent:#764ba2;--bg:#f5f6fa;--card:#fff;--text:#1a1a2e;--text2:#555;--text3:#888;--border:#e8e8ef;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b;--radius:12px}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
-.container{max-width:760px;margin:0 auto;padding:0 16px 80px}
+.container{max-width:760px;margin:0 auto;padding:0 16px 90px}
 
-/* Header */
 header{background:linear-gradient(135deg,var(--primary) 0%,var(--accent) 100%);color:#fff;padding:36px 20px 24px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.12)}
 header h1{font-size:1.4em;font-weight:700;letter-spacing:.5px}
 header .subtitle{opacity:.8;font-size:.82em;margin-top:4px}
 .progress-bar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:.78em}
 .progress-bar span{background:rgba(255,255,255,.18);padding:3px 12px;border-radius:20px;backdrop-filter:blur(4px)}
 
-/* Tabs */
 .tabs{display:flex;gap:6px;padding:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab-btn{flex-shrink:0;padding:8px 18px;border:2px solid var(--border);background:var(--card);color:var(--text2);border-radius:20px;cursor:pointer;font-size:.85em;transition:all .2s;white-space:nowrap}
 .tab-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .tab-btn:hover:not(.active){border-color:var(--primary);color:var(--primary)}
 
-/* Roadmap */
-.roadmap{background:var(--card);border-radius:var(--radius);padding:18px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
-.roadmap h2{font-size:1.05em;color:var(--accent);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.roadmap table{width:100%;border-collapse:collapse;font-size:.82em}
-.roadmap th,.roadmap td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:left}
-.roadmap th{background:#f8f7ff;color:var(--accent);font-weight:600}
-.roadmap tr.current{background:#fffbeb}
-
-/* Day section */
 .day-header{margin:20px 0 16px;padding-bottom:10px;border-bottom:2px solid var(--primary)}
 .day-header h2{font-size:1.2em;color:var(--text)}
 .day-header .meta{font-size:.8em;color:var(--text3);margin-top:4px}
 
-/* Knowledge point */
 .section-title{font-size:1.05em;color:var(--accent);margin:20px 0 12px;padding-left:10px;border-left:3px solid var(--accent)}
+
 .point{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
 .point-head{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .point-num{width:26px;height:26px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8em;font-weight:700;flex-shrink:0}
@@ -56,7 +45,6 @@ header .subtitle{opacity:.8;font-size:.82em;margin-top:4px}
 .point-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
 .point-tags span{font-size:.7em;background:#f0f0f5;padding:2px 7px;border-radius:3px;color:var(--text3)}
 
-/* Quiz */
 .quiz{background:var(--card);border-radius:var(--radius);padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.04);position:relative}
 .quiz-q{font-weight:600;font-size:.92em;margin-bottom:12px}
 .quiz-opts{display:flex;flex-direction:column;gap:7px}
@@ -71,19 +59,18 @@ header .subtitle{opacity:.8;font-size:.82em;margin-top:4px}
 .quiz-result.correct-result{background:#ecfdf5;color:#166534}
 .quiz-result.wrong-result{background:#fef2f2;color:#991b1b}
 
-/* Score bar */
 .score-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:#f8f7ff;border-radius:8px;margin:12px 0;font-size:.85em}
 
-/* Export */
-.export-section{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:12px 16px;z-index:100;display:flex;gap:10px;justify-content:center;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
-.export-btn{padding:10px 28px;border:none;border-radius:8px;font-size:.9em;font-weight:600;cursor:pointer;transition:all .2s}
-.export-btn.primary{background:var(--primary);color:#fff}
-.export-btn.primary:hover{background:var(--primary-dark)}
-.export-btn.secondary{background:#f0f0f5;color:var(--text2)}
-.export-btn.secondary:hover{background:#e0e0ea}
-.export-btn:active{transform:scale(.97)}
+.bottom-bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);padding:10px 16px;z-index:100;display:flex;gap:10px;justify-content:center;box-shadow:0 -2px 12px rgba(0,0,0,.06)}
+.btn{padding:10px 24px;border:none;border-radius:8px;font-size:.88em;font-weight:600;cursor:pointer;transition:all .2s}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-secondary{background:#f0f0f5;color:var(--text2)}
+.btn-secondary:hover{background:#e0e0ea}
+.btn-success{background:var(--green);color:#fff}
+.btn-success:hover{background:#1db954}
 
-/* Collapsible */
 .collapsible{margin:14px 0}
 .collapse-toggle{display:flex;align-items:center;gap:6px;padding:8px 14px;background:#f8f7ff;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:.85em;color:var(--accent);font-weight:500;width:100%;text-align:left}
 .collapse-toggle:hover{background:#ede7f6}
@@ -95,16 +82,16 @@ header .subtitle{opacity:.8;font-size:.82em;margin-top:4px}
 footer{text-align:center;padding:20px 16px 10px;color:var(--text3);font-size:.78em}
 footer a{color:var(--primary);text-decoration:none}
 
-/* Responsive */
-@media(max-width:480px){
-  header h1{font-size:1.2em}
-  .container{padding:0 12px 80px}
-  .point,.quiz{padding:12px}
-}
-
-/* Toast */
 .toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.82);color:#fff;padding:14px 28px;border-radius:10px;font-size:.9em;z-index:999;pointer-events:none;opacity:0;transition:opacity .3s}
 .toast.show{opacity:1}
+
+.sync-status{font-size:.75em;color:var(--text3);text-align:center;padding:4px 0}
+
+@media(max-width:480px){
+  header h1{font-size:1.2em}
+  .container{padding:0 12px 90px}
+  .point,.quiz{padding:12px}
+}
 </style>
 </head>
 <body>
@@ -121,20 +108,24 @@ footer a{color:var(--primary);text-decoration:none}
   <div id="dayContent"></div>
 </div>
 
-<div class="export-section">
-  <button class="export-btn secondary" onclick="resetDayAnswers()">清空当日作答</button>
-  <button class="export-btn primary" onclick="exportAnswers()">导出作答记录</button>
+<div class="bottom-bar">
+  <button class="btn btn-secondary" onclick="resetDayAnswers()">清空当日</button>
+  <button class="btn btn-primary" onclick="exportAnswers()">导出作答</button>
+  <button class="btn btn-success" onclick="syncToGithub()" id="syncBtn">同步到 GitHub</button>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <footer>
-  <p>数据来源：<a href="data/learning.json" target="_blank">data/learning.json</a> · 同步至 <a href="https://github.com/ouzhenye/ai-learning-by-qwen" target="_blank">GitHub</a></p>
+  <div class="sync-status" id="syncStatus"></div>
+  <p>数据来源：<a href="data/learning.json" target="_blank">data/learning.json</a> · <a href="https://github.com/ouzhenye/ai-learning-by-qwen" target="_blank">GitHub 仓库</a></p>
 </footer>
 
 <script>
 let DATA = null, currentDay = 0, answers = {};
 const LS_KEY = 'ai-learn-answers-v2';
+const GH_TOKEN = '';  // 用户自行填入 GitHub Personal Access Token
+const GH_REPO = 'ouzhenye/ai-learning-by-qwen';
 
 function loadAnswers() {
   try { answers = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e) { answers = {}; }
@@ -148,19 +139,27 @@ function showToast(msg, duration) {
   setTimeout(() => t.classList.remove('show'), duration || 1800);
 }
 
+function updateSyncStatus() {
+  const el = document.getElementById('syncStatus');
+  const count = Object.keys(answers).length;
+  const correct = Object.values(answers).filter(v => v.correct).length;
+  el.textContent = `本地作答 ${count} 题，答对 ${correct} 题`;
+}
+
 async function init() {
   loadAnswers();
   try {
     const resp = await fetch('data/learning.json');
     DATA = await resp.json();
   } catch(e) {
-    document.getElementById('dayContent').innerHTML = '<p style="padding:40px;text-align:center;color:#999">加载学习数据失败，请稍后刷新重试。</p>';
+    document.getElementById('dayContent').innerHTML = '<p style="padding:40px;text-align:center;color:#999">加载学习数据失败，请稍后刷新。</p>';
     return;
   }
   renderProgress();
   renderRoadmap();
   renderTabs();
   renderDay(0);
+  updateSyncStatus();
 }
 
 function renderProgress() {
@@ -228,7 +227,6 @@ function renderDay(idx) {
   const phaseShort = d.phase.split('：')[0] || d.phase;
   const phaseTitle = d.phase.split('：')[1] || d.phase;
 
-  // Points
   let ptsHTML = d.points.map((p, i) => {
     const tags = p.tags.map(t => `<span>${t}</span>`).join('');
     return `<div class="point">
@@ -244,7 +242,6 @@ function renderDay(idx) {
     </div>`;
   }).join('');
 
-  // Quizzes
   let dayCorrect = 0, dayAnswered = 0;
   let qzHTML = d.quizzes.map((q, qi) => {
     const key = `${idx}-${qi}`;
@@ -267,7 +264,7 @@ function renderDay(idx) {
     let resultHTML = '';
     if (prev) {
       const cls = prev.correct ? 'correct-result' : 'wrong-result';
-      const icon = prev.correct ? '✅' : '❌';
+      const icon = prev.correct ? '&#10004;' : '&#10008;';
       resultHTML = `<div class="quiz-result show ${cls}">${icon} ${prev.correct ? '答对了！' : `答错了，正确答案是 ${'ABCD'[q.answer]}。`} ${q.explanation}</div>`;
     }
 
@@ -303,7 +300,7 @@ window.answerQuiz = function(dayIdx, qIdx, chosen) {
   renderDay(dayIdx);
   renderProgress();
   renderTabs();
-  // Scroll to result
+  updateSyncStatus();
   setTimeout(() => {
     const el = document.getElementById(`quiz-${dayIdx}-${qIdx}`);
     if (el) {
@@ -324,6 +321,7 @@ window.resetDayAnswers = function() {
   renderDay(currentDay);
   renderProgress();
   renderTabs();
+  updateSyncStatus();
   showToast(`已清空 ${count} 条作答`);
 };
 
@@ -331,7 +329,6 @@ window.exportAnswers = function() {
   const entries = Object.entries(answers);
   if (entries.length === 0) { showToast('暂无作答记录可导出'); return; }
 
-  // Build export data
   const exportData = {
     exported_at: new Date().toISOString(),
     total_answered: entries.length,
@@ -361,6 +358,65 @@ window.exportAnswers = function() {
   a.click();
   URL.revokeObjectURL(url);
   showToast(`已导出 ${entries.length} 条作答记录`);
+};
+
+window.syncToGithub = async function() {
+  const btn = document.getElementById('syncBtn');
+  const entries = Object.entries(answers);
+  if (entries.length === 0) { showToast('暂无作答记录需要同步'); return; }
+  if (!GH_TOKEN) { showToast('请先在页面源码中填入 GitHub Token'); return; }
+
+  btn.textContent = '同步中...';
+  btn.disabled = true;
+
+  try {
+    // 1. 获取当前 answers.json 的 sha
+    const getFileResp = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/data/answers.json`, {
+      headers: { 'Authorization': `token ${GH_TOKEN}`, 'Accept': 'application/vnd.github.v3+json' }
+    });
+    let sha = null;
+    if (getFileResp.ok) {
+      const fileData = await getFileResp.json();
+      sha = fileData.sha;
+    }
+
+    // 2. 构造 answers 数据
+    const answersData = {
+      updated_at: new Date().toISOString(),
+      total_answered: entries.length,
+      total_correct: entries.filter(([,v]) => v.correct).length,
+      answers: Object.fromEntries(entries)
+    };
+
+    // 3. 推送到 GitHub
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(answersData, null, 2))));
+    const body = {
+      message: `更新作答记录 (${entries.length} 题, ${answersData.total_correct} 正确)`,
+      content: content,
+      ...(sha ? { sha } : {})
+    };
+
+    const putResp = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/data/answers.json`, {
+      method: 'PUT',
+      headers: { 'Authorization': `token ${GH_TOKEN}`, 'Content-Type': 'application/json', 'Accept': 'application/vnd.github.v3+json' },
+      body: JSON.stringify(body)
+    });
+
+    if (putResp.ok) {
+      showToast('同步成功！作答记录已推送到 GitHub');
+      btn.textContent = '已同步 ✓';
+      setTimeout(() => { btn.textContent = '同步到 GitHub'; btn.disabled = false; }, 2000);
+    } else {
+      const err = await putResp.json();
+      showToast(`同步失败: ${err.message || '未知错误'}`);
+      btn.textContent = '同步到 GitHub';
+      btn.disabled = false;
+    }
+  } catch(e) {
+    showToast(`同步失败: ${e.message}`);
+    btn.textContent = '同步到 GitHub';
+    btn.disabled = false;
+  }
 };
 
 window.toggleCollapse = toggleCollapse;
